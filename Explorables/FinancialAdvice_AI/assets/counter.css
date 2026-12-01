@@ -1,0 +1,179 @@
+/* The Counter. Everything on screen is paper an office issues: printed slips with
+   serial numbers, rubber stamps and postmarks. Indigo is the office's ink and is
+   used for nothing else. Teal stays stocks, sand stays bonds, vermilion stays the reader. */
+:root {
+  --office: #34407a;
+  --cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+/* ---------- type: sturdier small headlines ---------- */
+.display--s { font-weight: 620; font-variation-settings: 'opsz' 40; letter-spacing: -.008em; }
+
+/* ---------- teal means stocks and nothing else ---------- */
+.after, .verdict { color: var(--office); }
+.betcard-big { color: var(--ink); }
+.chip--seen { border-color: var(--ink-2); }
+
+/* ---------- the slip ---------- */
+.slip {
+  padding-bottom: 22px;
+  --tooth: radial-gradient(circle at 6px 0, transparent 5px, #000 5.5px);
+  --tooth2: radial-gradient(circle at 6px 100%, transparent 5px, #000 5.5px);
+  -webkit-mask: var(--tooth) 0 0 / 12px 51% repeat-x, var(--tooth2) 0 100% / 12px 51% repeat-x;
+  mask: var(--tooth) 0 0 / 12px 51% repeat-x, var(--tooth2) 0 100% / 12px 51% repeat-x;
+}
+.slip--small { padding-bottom: 18px; }
+.desk--sandbox .slip--small { padding-bottom: 16px; }
+.slip-no { font-weight: 600; color: var(--ink-2); letter-spacing: .1em; }
+.slip-num { position: relative; }
+.slip-post { position: absolute; right: -10px; top: 50%; width: 76px; height: 76px; margin-top: -38px; pointer-events: none; }
+.slip--small .slip-post { width: 60px; height: 60px; margin-top: -30px; right: -8px; }
+.slip--small .slip-u { font-size: 12px; max-width: 88px; line-height: 1.25; }
+.post { width: 100%; height: 100%; display: block; overflow: visible; transform: rotate(var(--rot, -10deg)); opacity: .82; animation: strike .32s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes strike { from { transform: rotate(var(--rot, -10deg)) scale(1.5); opacity: 0; } }
+.post circle, .post .band { fill: none; stroke: var(--office); stroke-width: 1.5; }
+.post .arc { fill: none; stroke: none; }
+.post text { font: 600 8.2px var(--mono); fill: var(--office); letter-spacing: .05em; }
+.post .big { font: 700 13px var(--cond); letter-spacing: .04em; }
+.slip-stamps { display: none; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 26px; margin-top: 6px; }
+.slip-stamps--on { display: flex; }
+
+/* ---------- rubber stamps ---------- */
+.stamp {
+  display: inline-block; font: 700 13px/1.25 var(--cond); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap;
+  color: var(--office); border: 2px solid currentColor; border-radius: 4px; padding: 1px 8px; margin-left: 10px;
+  transform: rotate(-5deg);
+  -webkit-mask: repeating-linear-gradient(115deg, #000 0 7px, rgba(0, 0, 0, .7) 7px 8px);
+  mask: repeating-linear-gradient(115deg, #000 0 7px, rgba(0, 0, 0, .7) 7px 8px);
+}
+.stamp--round { border-radius: 999px; transform: rotate(-3deg); }
+.stamp--s { font-size: 10.5px; padding: 0 6px; margin-left: 0; border-width: 1.5px; }
+.stamp--s:nth-child(2) { transform: rotate(3deg); }
+.stamp--new { animation: stampin .34s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes stampin { from { scale: 2.1; opacity: 0; } }
+
+/* ---------- the three advisors ---------- */
+.chr { width: 122px; height: 146px; flex: none; overflow: visible; display: block; min-width: 0 !important; }
+.chr .o { fill: var(--card); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chr .f { fill: var(--paper-2); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.chr .l { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chr .t { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; }
+.chr .k { fill: var(--ink); }
+.chr .sh { fill: var(--ink); opacity: .1; }
+.chr .rib { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.chr .tick { stroke: var(--accent); stroke-width: 2.6; }
+.chr .chain { stroke-dasharray: 1 4; }
+.chr text { font: 600 9px var(--mono); fill: var(--ink); }
+.chr .frm { font: italic 500 12px var(--display); }
+.chr .body { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.chr--s { width: 48px; height: 58px; }
+.chr--s .o, .chr--s .f, .chr--s .l { stroke-width: 3.2; }
+.chr--s .tick { stroke-width: 4.4; }
+.chr--s .k { transform-box: fill-box; transform-origin: center; transform: scale(1.5); }
+.chr--s .t, .chr--s .sh, .chr--s .leg, .chr--s .fine { display: none; }
+.sus--wrong .chr .body { transform: rotate(5deg); }
+.sus--right .chr .body { transform: translateY(-3px); }
+
+/* lineup card on the first slide */
+.suscards { margin-top: 10px; background: repeating-linear-gradient(to bottom, transparent 0 29px, var(--line) 29px 30px) 0 2px / 100% 150px no-repeat; }
+.suscard { align-items: center; text-align: center; background: none; border-color: transparent; padding: 0 16px 14px; gap: 6px; border-radius: 12px; }
+.suscard:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.suscard:hover .chr .body { transform: rotate(-2deg) translateY(-3px); }
+.suscard--on, .suscard--on:hover { border-color: var(--accent); box-shadow: none; background: var(--card); }
+.suscard--on .chr .body { transform: translateY(-5px); }
+.plac { margin-top: -4px; background: var(--ink); color: var(--paper); font: 600 11px var(--mono); letter-spacing: .14em; padding: 2px 10px; border-radius: 2px; }
+.suscard-creed { min-height: 4.4em; }
+.suscard-sees { text-align: center; }
+
+/* test rows */
+.sus { padding: 6px 14px; }
+.sus--wrong { border-color: var(--office); }
+.sus-pred { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.sus-pred .stamp { margin-left: 4px; }
+.env { width: 22px; height: 18px; flex: none; min-width: 0 !important; }
+.env path { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.env .seal { fill: var(--accent); stroke: none; }
+.env--open path { stroke: var(--ink); }
+.sus-x { display: inline-flex; gap: 3px; align-items: center; }
+.hole { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--paper-2); border: 1.5px solid var(--ink); box-shadow: inset 0 2px 0 rgba(28, 34, 48, .35); }
+
+/* ---------- before and after: the words that changed ---------- */
+mark.chg { background: none; color: inherit; box-shadow: inset 0 -.55em 0 var(--bond-pale); font-weight: 500; }
+mark.chg--old { box-shadow: none; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; font-weight: inherit; }
+
+@media (max-width: 760px) {
+  .chr { width: 84px; height: 101px; }
+  .chr--s { width: 42px; height: 51px; }
+  .suscards { background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post, .stamp--new { animation: none; }
+  .chr .body { transition: none; }
+}
+
+/* ---------- doors are counter windows ---------- */
+.door { position: relative; padding-right: 64px; border-radius: 16px 16px 2px 2px; border-bottom-width: 5px; }
+.door-ico { position: absolute; right: 14px; top: 12px; width: 38px; height: 38px; min-width: 0 !important; }
+.door-ico * { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.door-ico circle { fill: var(--card); }
+.door-ico .hot { stroke: var(--accent); stroke-width: 2.6; }
+.door-ico .dotk { fill: var(--ink); stroke: none; }
+.door:not(:disabled):hover .door-ico { transform: rotate(-4deg) translateY(-2px); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.door-go { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.door-no { color: var(--muted); }
+.door-no::after { content: '·'; margin-left: 10px; }
+.door--done { border-color: var(--ink); }
+.door--done .door-go { color: var(--accent); }
+.door-stamp { margin-left: auto; margin-right: -46px; font-size: 10.5px; }
+.doors--minor .door { border-bottom-width: 3px; }
+.doors--minor .door-ico { width: 28px; height: 28px; top: 8px; right: 12px; }
+
+/* ---------- the map is a rack of ticket stubs ---------- */
+.map-node { border-radius: 4px; padding: 10px 16px 10px 36px; background:
+  radial-gradient(circle at 0 50%, var(--paper) 6px, transparent 6.5px), var(--card); }
+.map-node::before { content: ''; position: absolute; left: 25px; top: 7px; bottom: 7px; border-left: 1.5px dashed var(--line); }
+.map-no { position: absolute; left: 7px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 600 9px var(--mono); letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+.map-node--here { box-shadow: 4px 4px 0 var(--accent); }
+.map-dots .dot--seen { background: var(--paper-2); border-color: var(--ink); box-shadow: inset 0 2px 0 rgba(28, 34, 48, .38); }
+.map-dots .dot--cur { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+
+/* ---------- the hook: one sheet on a pile of the same question ---------- */
+.bubble-wrap { position: relative; }
+.bubble-wrap--pile { margin-top: 30px; }
+.bubble-wrap--pile + .askfrom { margin-bottom: 14px; }
+.bubble { z-index: 2; border-radius: 6px; box-shadow: 0 6px 14px rgba(40, 32, 10, .1); }
+.sheet-back { position: absolute; z-index: 0; left: 16px; right: 10px; top: -32px; height: 90px; background: var(--card); border: 1.5px solid var(--ink-2); border-radius: 6px;
+  padding: 1px 20px 0; font-size: 11.5px; line-height: 15px; color: var(--muted); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: rotate(-.9deg); }
+.sheet-back--2 { z-index: 1; left: 6px; right: 22px; top: -16px; transform: rotate(.7deg); }
+@media (max-width: 760px) {
+  .door-stamp { margin-right: -40px; }
+  .map-node { padding-left: 36px; }
+}
+
+/* the big number: a lower optical size keeps the hairlines of 4 and 7 from thinning out */
+.slip-n { font-variation-settings: 'opsz' 48; }
+
+/* ---------- one left edge: every left-aligned slide starts at the stage margin ---------- */
+.col--wide:not(.col--center) { margin-left: 0; margin-right: auto; }
+
+/* ---------- phone: the bottom bar and the map ---------- */
+@media (max-width: 600px) {
+  .nav { grid-template-columns: auto 1fr auto; gap: 8px; padding: 0 12px; position: relative; }
+  /* the back button keeps its arrow and drops the deck name */
+  #prev { max-width: 42px; text-overflow: clip; padding: 9px 13px; }
+  .map-dots .dot { width: 13px; height: 13px; }
+  .dots { gap: 5px; justify-content: center; }
+  .dot { width: 10px; height: 10px; }
+  .navbtn--next { max-width: none; overflow: visible; }
+  /* the instruction for a locked slide sits just above the bar */
+  .hint { position: absolute; right: 12px; bottom: calc(100% + 6px); max-width: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .hint:empty { display: none; }
+  .map-node { position: relative; left: auto !important; top: auto !important; }
+}
+@media (max-width: 600px) {
+  /* the scorecard fits the screen without sideways scrolling */
+  .score { width: 100%; table-layout: fixed; }
+  .score th, .score td { padding-left: 3px; padding-right: 3px; font-size: 12px; overflow-wrap: anywhere; }
+  .score th { font: 700 8.8px var(--cond); letter-spacing: 0; overflow-wrap: normal; padding-left: 0; padding-right: 0; }
+  .score th:first-child, .score td:first-child { width: 30%; }
+}
