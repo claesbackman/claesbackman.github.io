@@ -18,11 +18,16 @@
 
 site:
   url: https://claesbackman.com
+  # Other addresses for the same site. Links written with these are checked
+  # against the files in this repo.
+  aliases:
+    - claesbackman.github.io
+    - www.claesbackman.com
 
 # Paths that are not in this repo but are served under the same domain by
 # another GitHub Pages repo. Links to these are checked against the live site.
-served_elsewhere:
-  - Papers/
+# (Empty since the PDFs from the Papers repo moved into Papers/ here.)
+served_elsewhere: []
 
 # Pages left out of sitemap.xml (redirects and noindex pages are left out
 # automatically).
@@ -220,9 +225,15 @@ items:
     type: workshop
     status: archived
     last_reviewed: 2026-10-23
-  - id: local-papers
-    title: Paper PDFs kept in this repo
+  - id: cv
+    title: CV (PDF)
+    path: Papers/CV_ClaesBackman.pdf
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-11-14
+  - id: papers
+    title: Paper PDFs, research tips and writing guides in Papers/
     path: Papers/
     type: assets
-    status: archived
-    last_reviewed: 2026-10-15
+    review_every: 12
+    last_reviewed: 2026-11-14

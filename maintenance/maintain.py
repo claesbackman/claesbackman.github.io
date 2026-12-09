@@ -203,8 +203,8 @@ class LinkResults:
 def collect_links(inv: dict):
     """Return (internal problems, external url -> pages that link to it)."""
     base = inv["site"]["url"].rstrip("/")
-    host = urllib.parse.urlparse(base).netloc
-    elsewhere = inv.get("served_elsewhere", [])
+    hosts = {urllib.parse.urlparse(base).netloc} | set(inv["site"].get("aliases", []))
+    elsewhere = inv.get("served_elsewhere") or []
     broken: list[tuple[str, str]] = []
     external: dict[str, set[str]] = {}
 
@@ -224,7 +224,7 @@ def collect_links(inv: dict):
             if parsed.scheme in ("http", "https") or link.startswith("//"):
                 url = link if parsed.scheme else "https:" + link
                 url = url.split("#")[0]
-                if urllib.parse.urlparse(url).netloc == host:
+                if urllib.parse.urlparse(url).netloc in hosts:
                     # Link to our own domain written out in full: check like an internal link.
                     target = urllib.parse.urlparse(url).path.lstrip("/")
                 else:

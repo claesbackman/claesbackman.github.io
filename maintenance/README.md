@@ -38,5 +38,5 @@ python3 maintenance/maintain.py sitemap             # regenerate sitemap.xml
 
 ## Files
 
-- `inventory.yml`: every item on the site, how often it needs a review, and when it was last reviewed. Also holds the settings: paths served by other repos (such as `Papers/`), pages left out of the sitemap, and sites the link check skips.
+- `inventory.yml`: every item on the site, how often it needs a review, and when it was last reviewed. Also holds the settings: other addresses of the site, paths served by other repos (none at the moment), pages left out of the sitemap, and sites the link check skips.
 - `maintain.py`: the checks.
