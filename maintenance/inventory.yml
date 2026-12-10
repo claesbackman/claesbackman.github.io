@@ -1,0 +1,239 @@
+# Everything on claesbackman.com that needs looking after.
+#
+# When you review an item (read it through, check it still works and is
+# still true), set its last_reviewed to today's date and commit. The weekly
+# maintenance report lists items whose review is overdue or due within 30 days.
+#
+# review_every: months between reviews. Pick by how fast the content goes stale:
+#   3  for guides to AI tools, which change every few months
+#   6  for core pages (CV, research list, teaching)
+#   12 for paper websites, explorables and slides
+# status: archived  -> still link-checked, but never due for review
+#                      (finished courses, old talks).
+# source: a file in this repo the item is built from. If the source changes
+#         after last_reviewed, the report says the item may be out of date.
+#
+# last_reviewed dates below were first filled in from the date each item last
+# changed in git. Correct them if you know better.
+
+site:
+  url: https://claesbackman.com
+  # Other addresses for the same site. Links written with these are checked
+  # against the files in this repo.
+  aliases:
+    - claesbackman.github.io
+    - www.claesbackman.com
+
+# Paths that are not in this repo but are served under the same domain by
+# another GitHub Pages repo. Links to these are checked against the live site.
+# (Empty since the PDFs from the Papers repo moved into Papers/ here.)
+served_elsewhere: []
+
+# Pages left out of sitemap.xml (redirects and noindex pages are left out
+# automatically).
+sitemap_exclude:
+  - "Slides/*/js/*"
+  - "Slides/*/theme/*"
+  - "Slides/*/*_files/*"
+  - "maintenance/*"
+
+# External sites that refuse automated requests. Links to them are not
+# checked, so check them by hand now and then.
+link_skip_domains:
+  - linkedin.com
+  - x.com
+  - twitter.com
+  - bsky.app
+  - fonts.googleapis.com
+  - fonts.gstatic.com
+  - www.googletagmanager.com
+
+items:
+  # --- Core pages ---------------------------------------------------------
+  - id: home
+    title: Home page and CV link
+    path: index.html
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-11-10
+  - id: research
+    title: Research page (paper list and PDF links)
+    path: research.html
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-11-16
+  - id: teaching
+    title: Teaching page
+    path: teaching.html
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-10-23
+  - id: resources
+    title: Resources page
+    path: resources.html
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-12-03
+  - id: yoho
+    title: YoHo — Young Homeownership project page
+    path: yoho.html
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-11-08
+  - id: redirects
+    title: Redirect pages (financial-literacy, old Claude Code guide URL)
+    path: [financial-literacy.html, claude-code-vscode-economists.html]
+    type: redirect
+    status: archived
+    last_reviewed: 2026-09-29
+
+  # --- AI guides (fast-moving) ---------------------------------------------
+  - id: ai-guides
+    title: AI guides index
+    path: ai-guides.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-11-25
+  - id: claude-code-guide
+    title: Claude Code in VS Code — for academic economists
+    path: claude-code-guide.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-09-29
+  - id: codex-vscode-guide
+    title: Codex in VS Code — for academic economists
+    path: codex-vscode-guide.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-09-29
+  - id: codex-vs-claude-code
+    title: Codex vs Claude Code comparison
+    path: codex-vs-claude-code.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-09-29
+  - id: overleaf-vscode-guide
+    title: Linking VS Code and Overleaf
+    path: overleaf-vscode-guide.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-09-29
+  - id: agentic-ai-overview
+    title: Where to run agentic AI
+    path: agentic-ai-overview.html
+    type: tool-guide
+    review_every: 3
+    last_reviewed: 2026-09-29
+  - id: verifying-llm-output
+    title: Verifying LLM output
+    path: verifying-llm-output.html
+    type: tool-guide
+    review_every: 6
+    last_reviewed: 2026-09-29
+
+  # --- Paper websites (digital editions) -----------------------------------
+  - id: mortgage-constraints-site
+    title: Mortgage Constraints — digital edition
+    path: Mortgage_constraints/
+    type: paper-website
+    source: Papers/Mortgage_constraints.pdf
+    review_every: 12
+    last_reviewed: 2026-10-26
+  - id: financial-advice-ai-site
+    title: One advisor for the whole world? — digital edition
+    path: Explorables/FinancialAdvice_AI_Digital/
+    type: paper-website
+    source: Explorables/FinancialAdvice_AI_Digital/paper/Backman_AI_FinAdvice.pdf
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: macroprud-site
+    title: Macroprudential policies and homeownership — digital edition
+    path: Explorables/MacroPrud_HomeOwnership/
+    type: paper-website
+    source: Explorables/MacroPrud_HomeOwnership/paper/MacroPrudHomeownership.pdf
+    review_every: 12
+    last_reviewed: 2026-12-01
+
+  # --- Explorables ---------------------------------------------------------
+  - id: amort-explorable
+    title: Mortgage design and repayment schedules (explorable)
+    path: Explorables/AmortRequirement/
+    type: explorable
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: financial-advice-explorable
+    title: One advisor for the whole world? (explorable)
+    path: Explorables/FinancialAdvice_AI/
+    type: explorable
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: housing-returns-explorable
+    title: Where the money lives (explorable)
+    path: Explorables/HousingReturns/
+    type: explorable
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: mortgage-constraints-explorable
+    title: Mortgage Constraints (explorable)
+    path: Explorables/Mortgage_Constraints/
+    type: explorable
+    review_every: 12
+    last_reviewed: 2026-12-01
+
+  # --- Slides --------------------------------------------------------------
+  - id: slides-financial-advice
+    title: One advisor for the whole world? (slides)
+    path: Slides/FinancialAdvice_AI/
+    type: slides
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: slides-housing-returns
+    title: Housing returns across the income distribution (slides)
+    path: Slides/HousingReturns/
+    type: slides
+    review_every: 12
+    last_reviewed: 2026-12-01
+  - id: seminar-pdfs
+    title: Seminar PDFs and images in assets/
+    path: assets/
+    type: assets
+    status: archived
+    last_reviewed: 2026-12-01
+
+  # --- Teaching and workshops ----------------------------------------------
+  - id: ai-workshop
+    title: Practical AI for Academics — main workshop page and materials
+    path: ai_workshop/
+    type: workshop
+    review_every: 3
+    last_reviewed: 2026-11-25
+  - id: kth-2026
+    title: Practical AI for Teaching — KTH 2026
+    path: KTH/
+    type: workshop
+    status: archived
+    last_reviewed: 2026-12-01
+  - id: lund-2026
+    title: Practical AI for Academics — Lund 2026
+    path: Lund/
+    type: workshop
+    status: archived
+    last_reviewed: 2026-11-05
+  - id: aarhus-2026
+    title: Practical AI for Academics — Aarhus 2026
+    path: aarhus/
+    type: workshop
+    status: archived
+    last_reviewed: 2026-10-23
+  - id: cv
+    title: CV (PDF)
+    path: Papers/CV_ClaesBackman.pdf
+    type: core-page
+    review_every: 6
+    last_reviewed: 2026-11-14
+  - id: papers
+    title: Paper PDFs, research tips and writing guides in Papers/
+    path: Papers/
+    type: assets
+    review_every: 12
+    last_reviewed: 2026-11-14
