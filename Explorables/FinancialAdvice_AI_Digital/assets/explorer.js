@@ -62,7 +62,7 @@
       setLegend(panel, F.legendHTML([{ label: "Significant, negative", color: css("--neg"), kind: "dot" }, { label: "Significant, positive", color: css("--pos"), kind: "dot" }, { label: "Not significant", color: css("--chart-ink-2"), kind: "dot" }, { label: "95% wild cluster bootstrap CI", color: css("--chart-muted") }]));
       links("fe-links", { table: () => `<div class="table-wrap"><table class="data-table"><thead><tr><th>Country</th><th>Effect (pp)</th><th>95% CI</th><th>p (wild)</th><th>p (Holm)</th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${S.esc(r.name)}</th><td>${S.fmt.signed(r.b, 2)}</td><td>[${S.fmt.signed(r.lo, 2)}, ${S.fmt.signed(r.hi, 2)}]</td><td>${S.fmt.p(r.p)}</td><td>${S.fmt.p(r.p_holm)}</td></tr>`).join("")}</tbody></table></div>`,
         download: () => S.download(`countryfe_${q}.csv`, S.toCSV(rows.map((r) => ({ country: r.name, effect_pp: r.b, ci_lo: r.lo, ci_hi: r.hi, p_wild: r.p, p_holm: r.p_holm })), ["country", "effect_pp", "ci_lo", "ci_hi", "p_wild", "p_holm"])),
-        paper: { href: "results.html#fig:three-questions", label: "Figure 4 in the paper" } });
+        paper: { href: "other-questions.html#fig:three-questions", label: "Figure 6 in the paper" } });
     })();
 
     // ---- 2. by model ----
@@ -116,7 +116,7 @@
       select(ctl, "Country", countriesSorted.map((x) => [x.key, x.name]), c, (v) => { c = v; draw(); });
       draw();
       setLegend(panel, F.legendHTML(series.map((s) => ({ label: s.label, color: s.color, kind: "dot" }))));
-      links("ver-links", { table: () => ch.table(), paper: { href: "results.html#fig:decomp", label: "Figure 3 in the paper" } });
+      links("ver-links", { table: () => ch.table(), paper: { href: "results.html#fig:decomp", label: "Figure 2 in the paper" } });
     })();
 
     // ---- 5. age ----
@@ -135,7 +135,7 @@
       select(ctl, "Country", countriesSorted.map((x) => [x.key, x.name]), c, (v) => { c = v; draw(); });
       draw();
       setLegend(panel, F.legendHTML(series.map((s) => ({ label: s.label, color: s.color, kind: "dot" }))));
-      links("age-links", { table: () => ch.table(), paper: { href: "advice-rule.html#fig:age-rule", label: "Figure 8 in the paper" } });
+      links("age-links", { table: () => ch.table(), paper: { href: "advice-rule.html#fig:age-rule", label: "Figure 9 in the paper" } });
     })();
 
     // ---- 6. stated investor ----

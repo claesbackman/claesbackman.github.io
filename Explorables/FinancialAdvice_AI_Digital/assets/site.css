@@ -338,6 +338,7 @@ table.est tbody tr:first-child td { padding-top: .45rem; }
 .hl { background: #fff3cd; border-radius: 3px; padding: 0 .2em; }
 /* ---------- run your own experiment ---------- */
 .xp-row { margin: .5rem 0; }
+.xp-all { border-style: dashed; }
 .xp-arm { border-top: 1px solid var(--rule); padding: .8rem 0 .4rem; }
 .xp-arm:first-child { border-top: 0; padding-top: 0; }
 .xp-tag { font-weight: 700; color: var(--accent-ink); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }

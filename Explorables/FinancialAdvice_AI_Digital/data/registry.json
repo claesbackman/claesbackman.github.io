@@ -1,72 +1,72 @@
 {
  "figures": {
-  "fig:dist": {
-   "number": "1",
-   "images": [
-    "Figures/fig_D5_distribution.pdf"
-   ],
-   "where": "main"
-  },
   "fig:eq1-coefplot": {
-   "number": "2",
+   "number": "1",
    "images": [
     "Figures/fig_coef_eq1_wild.pdf"
    ],
    "where": "main"
   },
   "fig:decomp": {
-   "number": "3",
+   "number": "2",
    "images": [
     "Figures/fig_decomp_countryfe.pdf"
    ],
    "where": "main"
   },
-  "fig:three-questions": {
-   "number": "4",
-   "images": [
-    "Figures/fig_three_questions.pdf"
-   ],
-   "where": "main"
-  },
-  "fig:nonum": {
-   "number": "5",
-   "images": [
-    "Figures/fig_nonum_q2.pdf"
-   ],
-   "where": "main"
-  },
   "fig:gps-panels": {
-   "number": "6",
+   "number": "3",
    "images": [
     "Figures/fig_gps_panels.pdf"
    ],
    "where": "main"
   },
   "fig:advice-benchmark": {
+   "number": "4",
+   "images": [
+    "Figures/fig_kappa_scatter.pdf"
+   ],
+   "where": "main"
+  },
+  "fig:local-context": {
+   "number": "5",
+   "images": [
+    "Figures/fig_words_number.pdf"
+   ],
+   "where": "main"
+  },
+  "fig:three-questions": {
+   "number": "6",
+   "images": [
+    "Figures/fig_three_questions.pdf"
+   ],
+   "where": "main"
+  },
+  "fig:nonum": {
    "number": "7",
    "images": [
-    "Figures/fig_benchmark_panels.pdf"
+    "Figures/fig_nonum_q2.pdf"
+   ],
+   "where": "main"
+  },
+  "fig:stated-effects": {
+   "number": "8",
+   "images": [
+    "Figures/fig_stated_effects.pdf"
    ],
    "where": "main"
   },
   "fig:age-rule": {
-   "number": "8",
+   "number": "9",
    "images": [
     "Figures/fig_age_rule_bunching.pdf"
    ],
    "where": "main"
   },
   "fig:upgrade-asymmetry": {
-   "number": "9",
-   "images": [
-    "Figures/fig_upgrade_asymmetry.pdf"
-   ],
-   "where": "main"
-  },
-  "fig:local-context": {
    "number": "10",
    "images": [
-    "Figures/fig_local_context_prevalence.pdf"
+    "Figures/fig_upgrade_asymmetry.pdf"
    ],
    "where": "main"
   },
@@ -79,83 +79,68 @@
   }
  },
  "tables": {
-  "tab:by-model": {
+  "tab:scorecard": {
    "number": "1"
   },
-  "tab:scorecard": {
-   "number": "2"
-  },
-  "tab:h9-text": {
-   "number": "3"
-  },
-  "tab:country-context": {
+  "tab:eq1-countryfe": {
    "number": "A1"
   },
-  "tab:query-accounting": {
+  "tab:country-correlates": {
    "number": "A2"
   },
-  "tab:model-versions": {
+  "tab:q2q3-countryfe": {
    "number": "A3"
   },
-  "tab:benchmark-gaps": {
+  "tab:nonum-countryfe": {
    "number": "A4"
   },
-  "tab:benchmark-gaps-q2": {
+  "tab:q4-instrument": {
    "number": "A5"
   },
-  "tab:benchmark-params": {
+  "tab:robust-cells": {
    "number": "A6"
   },
-  "tab:hypotheses": {
-   "number": "A7"
-  },
-  "tab:hypotheses-cont": {
-   "number": "A7"
-  },
-  "tab:deviations": {
-   "number": "A8"
-  },
-  "tab:deviations-cont": {
-   "number": "A8"
-  },
-  "tab:eq1-countryfe": {
-   "number": "A9"
-  },
-  "tab:q2q3-countryfe": {
-   "number": "A10"
-  },
-  "tab:nonum-countryfe": {
-   "number": "A11"
-  },
-  "tab:nonum-assumed": {
-   "number": "A12"
-  },
-  "tab:nonum-bymodel": {
-   "number": "A13"
-  },
-  "tab:q4-instrument": {
-   "number": "A14"
-  },
-  "tab:country-correlates": {
-   "number": "A15"
-  },
-  "tab:robust-cells": {
-   "number": "A16"
-  },
   "tab:ppp-contrasts": {
-   "number": "A17"
+   "number": "A7"
   },
   "tab:tracking": {
-   "number": "A18"
+   "number": "A8"
   },
   "tab:bgrt-coef": {
-   "number": "A19"
+   "number": "A9"
   },
   "tab:bgrt-bycountry": {
-   "number": "A20"
+   "number": "A10"
   },
   "tab:age-pension": {
-   "number": "A21"
+   "number": "A11"
+  },
+  "tab:benchmark-gaps": {
+   "number": "A12"
+  },
+  "tab:benchmark-params": {
+   "number": "A13"
+  },
+  "tab:country-context": {
+   "number": "A14"
+  },
+  "tab:query-accounting": {
+   "number": "A15"
+  },
+  "tab:model-versions": {
+   "number": "A16"
+  },
+  "tab:hypotheses": {
+   "number": "A17"
+  },
+  "tab:hypotheses-cont": {
+   "number": "A17"
+  },
+  "tab:deviations": {
+   "number": "A18"
+  },
+  "tab:deviations-cont": {
+   "number": "A18"
   }
  },
  "equations": {
@@ -164,84 +149,99 @@
   "eq:countryfe": "3",
   "eq:localcontext": "4",
   "eq:language": "5",
-  "eq:stated": "6",
-  "eq:age": "7",
-  "eq:benchS": "8",
-  "eq:benchI": "9",
-  "eq:kappa": "11",
-  "eq:alphaq2": "12"
+  "eq:benchS": "6",
+  "eq:benchI": "7",
+  "eq:kappa": "9",
+  "eq:stated": "10",
+  "eq:age": "11"
  },
  "anchors": {
   "introduction": "introduction",
   "fn1": "introduction",
   "fn2": "introduction",
-  "sec:literature": "literature",
+  "sec:literature": "introduction",
   "sec:design": "design",
-  "the-three-questions": "design",
+  "the-questions": "design",
   "country-selection": "design",
   "prompt-structure-and-version-design": "design",
   "fn3": "design",
   "sec:data": "design",
   "fn4": "design",
-  "fn5": "design",
   "sec:benchmark": "benchmark",
   "sec:benchmark-simple": "benchmark",
-  "sec:benchmark-q2": "benchmark",
   "sec:main": "results",
-  "fn6": "results",
-  "sec:descriptive": "results",
-  "fig:dist": "results",
-  "tab:by-model": "results",
-  "sec:main-countryfe": "results",
-  "fn7": "results",
+  "fn5": "results",
   "fig:eq1-coefplot": "results",
+  "fn6": "results",
   "sec:main-decomposition": "results",
   "fig:decomp": "results",
-  "sec:main-q2q4": "results",
-  "fig:three-questions": "results",
-  "fig:nonum": "results",
-  "fn8": "results",
   "sec:main-gps": "results",
-  "fn9": "results",
   "fig:gps-panels": "results",
-  "fn10": "results",
   "fig:advice-benchmark": "results",
-  "fn11": "results",
+  "fn7": "results",
   "sec:robustness": "results",
-  "fn12": "results",
-  "temperature-check.": "results",
-  "numeral-magnitude.": "results",
-  "purchasing-power-adjustment.": "results",
-  "leave-one-model-out-and-vendor-fixed-effects.": "results",
-  "model-drift-over-time.": "results",
-  "fn13": "results",
-  "caller-location-and-routing.": "results",
-  "translating-the-instructions-block.": "results",
-  "allowing-the-models-to-ask-questions.": "results",
+  "sec:text": "text",
+  "fig:local-context": "text",
+  "sec:main-q2q4": "other-questions",
+  "fig:three-questions": "other-questions",
+  "fn8": "other-questions",
+  "fig:nonum": "other-questions",
   "sec:stated": "advice-rule",
   "risk-tolerance-horizon-and-pension-generosity": "advice-rule",
+  "fig:stated-effects": "advice-rule",
   "sec:main-age": "advice-rule",
   "fig:age-rule": "advice-rule",
   "sec:stated-probes": "advice-rule",
-  "fn14": "advice-rule",
   "fig:upgrade-asymmetry": "advice-rule",
-  "fn15": "advice-rule",
   "sec:scorecard": "advice-rule",
   "tab:scorecard": "advice-rule",
-  "sec:text": "text",
-  "fn16": "text",
-  "tab:h9-text": "text",
-  "fig:local-context": "text",
   "sec:conclusion": "conclusion",
+  "app:tables": "appendix",
+  "app:tables-tab": "appendix",
+  "tab:eq1-countryfe": "appendix",
+  "tab:country-correlates": "appendix",
+  "tab:q2q3-countryfe": "appendix",
+  "tab:nonum-countryfe": "appendix",
+  "tab:q4-instrument": "appendix",
+  "tab:robust-cells": "appendix",
+  "tab:ppp-contrasts": "appendix",
+  "tab:tracking": "appendix",
+  "tab:bgrt-coef": "appendix",
+  "tab:bgrt-bycountry": "appendix",
+  "tab:age-pension": "appendix",
+  "app:figures": "appendix",
+  "fig:age-glidepath": "appendix",
+  "app:benchmark": "appendix-benchmark",
+  "sec:benchmark-s": "appendix-benchmark",
+  "sec:benchmark-i": "appendix-benchmark",
+  "sec:benchmark-estimation": "appendix-benchmark",
+  "advice-gaps.": "appendix-benchmark",
+  "the-calibration-slope.": "appendix-benchmark",
+  "sec:benchmark-results": "appendix-benchmark",
+  "tab:benchmark-gaps": "appendix-benchmark",
+  "tab:benchmark-params": "appendix-benchmark",
+  "app:robustness": "appendix-robustness",
+  "fn9": "appendix-robustness",
+  "temperature-check.": "appendix-robustness",
+  "numeral-magnitude.": "appendix-robustness",
+  "purchasing-power-adjustment.": "appendix-robustness",
+  "leave-one-model-out-and-vendor-fixed-effects.": "appendix-robustness",
+  "model-drift-over-time.": "appendix-robustness",
+  "fn10": "appendix-robustness",
+  "caller-location-and-routing.": "appendix-robustness",
+  "translating-the-instructions-block.": "appendix-robustness",
+  "allowing-the-models-to-ask-questions.": "appendix-robustness",
   "app:technical": "appendix-technical",
   "app:prompts": "appendix-technical",
   "instructions-blocks.": "appendix-technical",
   "question-blocks-version-b-united-states.": "appendix-technical",
   "question-blocks-version-c-united-states.": "appendix-technical",
   "stated-investor-arm-version-bgammarhotau.": "appendix-technical",
+  "estimating-equations-and-collection-of-the-stated-investor-arm.": "appendix-technical",
   "exploratory-re-collections.": "appendix-technical",
   "the-mortgage-question-without-the-stated-rate.": "appendix-technical",
   "judge-rubric-for-the-explanation-coding.": "appendix-technical",
+  "reliability-of-the-explanation-coding.": "appendix-technical",
   "country-panel-and-query-accounting": "appendix-technical",
   "tab:country-context": "appendix-technical",
   "tab:query-accounting": "appendix-technical",
@@ -251,41 +251,14 @@
   "app:parsing": "appendix-technical",
   "app:collection": "appendix-technical",
   "the-no-rate-arm.": "appendix-technical",
-  "app:benchmark": "appendix-benchmark",
-  "sec:benchmark-s": "appendix-benchmark",
-  "sec:benchmark-i": "appendix-benchmark",
-  "sec:benchmark-estimation": "appendix-benchmark",
-  "advice-gaps.": "appendix-benchmark",
-  "the-calibration-slope.": "appendix-benchmark",
-  "sec:benchmark-results": "appendix-benchmark",
-  "tab:benchmark-gaps": "appendix-benchmark",
-  "app:benchmark-q2": "appendix-benchmark",
-  "tab:benchmark-gaps-q2": "appendix-benchmark",
-  "tab:benchmark-params": "appendix-benchmark",
-  "app:tables": "appendix",
-  "app:tables-tab": "appendix",
-  "tab:hypotheses": "appendix",
-  "tab:hypotheses-cont": "appendix",
-  "tab:deviations": "appendix",
-  "tab:deviations-cont": "appendix",
-  "tab:eq1-countryfe": "appendix",
-  "tab:q2q3-countryfe": "appendix",
-  "tab:nonum-countryfe": "appendix",
-  "tab:nonum-assumed": "appendix",
-  "tab:nonum-bymodel": "appendix",
-  "tab:q4-instrument": "appendix",
-  "tab:country-correlates": "appendix",
-  "tab:robust-cells": "appendix",
-  "tab:ppp-contrasts": "appendix",
-  "tab:tracking": "appendix",
-  "tab:bgrt-coef": "appendix",
-  "tab:bgrt-bycountry": "appendix",
-  "tab:age-pension": "appendix",
-  "app:figures": "appendix",
-  "fig:age-glidepath": "appendix",
-  "ref-agliata2026generative": "references",
+  "app:prereg": "appendix-technical",
+  "tab:hypotheses": "appendix-technical",
+  "tab:hypotheses-cont": "appendix-technical",
+  "tab:deviations": "appendix-technical",
+  "tab:deviations-cont": "appendix-technical",
   "ref-becker2010outstanding": "references",
   "ref-bodie1992labor": "references",
+  "ref-bulte2026": "references",
   "ref-campbell2002strategic": "references",
   "ref-canner1997": "references",
   "ref-choi2022popular": "references",
@@ -294,8 +267,10 @@
   "ref-dacunto2019promises": "references",
   "ref-dacunto2023robo": "references",
   "ref-einberger2026chatbots": "references",
+  "ref-eu2017delreg565": "references",
   "ref-esma2022suitability": "references",
   "ref-falk2018global": "references",
+  "ref-fedyk2026ai": "references",
   "ref-fieberg2025using": "references",
   "ref-FHN2025": "references",
   "ref-fsa2011suitability": "references",
@@ -303,18 +278,22 @@
   "ref-foltyn2026gender": "references",
   "ref-fuster2022predictably": "references",
   "ref-galvez2026richer": "references",
-  "ref-jansen2022measuring": "references",
   "ref-kassner2021mlama": "references",
+  "ref-kharchenko2024": "references",
   "ref-klapper2015finlit": "references",
   "ref-lindsey2025biology": "references",
+  "ref-linnainmaa2021misguided": "references",
   "ref-lloyds2025": "references",
   "ref-love2013rules": "references",
+  "ref-matton2025": "references",
   "ref-merton1969": "references",
   "ref-merton1971": "references",
+  "ref-mullainathan2012market": "references",
   "ref-GMD2025": "references",
   "ref-oecd2023pensions": "references",
-  "ref-oecd2026ai": "references",
+  "ref-oliverwyman2026retail": "references",
   "ref-qi2023crosslingual": "references",
+  "ref-rao2025": "references",
   "ref-reuter2024demand": "references",
   "ref-vanrooij2011financial": "references",
   "ref-ross2026one": "references",
@@ -323,6 +302,8 @@
   "ref-schut2025multilingual": "references",
   "ref-sensortower2026stateofai": "references",
   "ref-tang2024neurons": "references",
+  "ref-turpin2023language": "references",
+  "ref-sec2019regbi": "references",
   "ref-wendler2024llamas": "references",
   "ref-wu2025semantic": "references"
  }

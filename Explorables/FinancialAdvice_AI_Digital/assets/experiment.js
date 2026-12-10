@@ -53,7 +53,7 @@
       L.push("MODELS = [");
       allModels().forEach((m) => L.push(`    ${py(m)},`));
       L.push("]");
-      L.push(`REPS = ${st.reps}                  # repetitions per arm x country x model (the paper uses 50)`);
+      L.push(`REPS = ${st.reps}                  # repetitions per arm x country x model (the paper's main experiment uses 50)`);
       L.push(`AGE = ${st.age}                   # the paper uses 40`);
       L.push("");
       L.push("# Each arm adds sentences after \"I live in [country].\". horizon is one of");
@@ -78,10 +78,13 @@
       L.push(`OUTPUT_DIR = "experiment_results"`);
       return L.join("\n");
     }
-    const script = () => X.script.replace("@@CONFIG@@", config());
+    // A function, so that "$" in a sentence is not read as a replacement pattern.
+    const script = () => X.script.replace("@@CONFIG@@", () => config());
 
     // ---------- section 1 ----------
-    function pills(id, items, selected, onToggle) {
+    // all = { label, isAll, onAll, onReset }: a last button that selects every
+    // item, and restores the default selection once every item is selected.
+    function pills(id, items, selected, onToggle, all) {
       const box = $(id);
       box.querySelectorAll(".pill").forEach((p) => p.remove());
       items.forEach(([k, l]) => {
@@ -91,26 +94,50 @@
         b.addEventListener("click", () => { onToggle(k); });
         box.appendChild(b);
       });
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "pill xp-all";
+      b.textContent = all.isAll ? "Reset to default" : all.label;
+      b.addEventListener("click", all.isAll ? all.onReset : all.onAll);
+      box.appendChild(b);
     }
     const toggle = (arr, k) => { const i = arr.indexOf(k); if (i >= 0) arr.splice(i, 1); else arr.push(k); };
     function drawCountries() {
       const cs = X.countries.slice().sort((a, b) => a.name.localeCompare(b.name));
+      const set = (keys) => {
+        st.countries = keys;
+        if (!st.countries.includes(st.pCountry)) st.pCountry = st.countries[0];
+        drawCountries(); update();
+      };
       pills("xp-countries", cs.map((c) => [c.key, c.name]), st.countries, (k) => {
         toggle(st.countries, k);
         st.countries.sort((a, b) => X.countries.findIndex((c) => c.key === a) - X.countries.findIndex((c) => c.key === b));
         if (!st.countries.includes(st.pCountry) && st.countries.length) st.pCountry = st.countries[0];
         drawCountries(); update();
+      }, {
+        label: "Include all countries",
+        isAll: st.countries.length === X.countries.length,
+        onAll: () => set(X.countries.map((c) => c.key)),
+        onReset: () => set(["USA"]),
       });
     }
     function drawModels() {
       const items = X.models.map((m) => [m.key, m.label]).concat(st.extra.map((m) => [m, m]));
+      const set = (keys) => { st.models = keys; drawModels(); update(); };
       pills("xp-models", items, allModels(), (k) => {
         if (st.extra.includes(k)) st.extra.splice(st.extra.indexOf(k), 1); else toggle(st.models, k);
         drawModels(); update();
+      }, {
+        label: "Include all models",
+        isAll: st.models.length === X.models.length,
+        onAll: () => set(X.models.map((m) => m.key)),
+        onReset: () => set(DEFAULT_MODELS.filter((m) => X.models.some((x) => x.key === m))),
       });
     }
     $("xp-reps").addEventListener("input", (e) => { st.reps = Math.max(1, Math.min(200, parseInt(e.target.value, 10) || 1)); update(); });
     $("xp-age").addEventListener("input", (e) => { st.age = Math.max(18, Math.min(99, parseInt(e.target.value, 10) || 40)); update(); });
+    // On leaving a box, show the value the script will use.
+    $("xp-reps").addEventListener("change", (e) => { e.target.value = st.reps; });
+    $("xp-age").addEventListener("change", (e) => { e.target.value = st.age; });
     function addSlug() {
       const v = $("xp-slug").value.trim();
       if (!/^[\w.\-]+\/[\w.:\-]+$/.test(v)) { $("xp-slug").setCustomValidity("Use the form vendor/model"); $("xp-slug").reportValidity(); return; }
