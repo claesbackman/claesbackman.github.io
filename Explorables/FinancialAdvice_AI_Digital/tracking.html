@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model tracking · One advisor for the whole world?</title>
-<meta name="description" content="The model-tracking waves: the July 2026 panel beside the September 2026 wave of twenty-one models, by model and country.">
+<meta name="description" content="The model-tracking waves: the July 2026 panel beside the September 2026 wave of twenty-one models, by model and country, plus the December 2026 re-collection that swaps the order of the number and the explanation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
 <article class="read">
 <div class="explorer">
 <h1>Model tracking</h1>
-<p class="lead">Does the result outlast the models that produced it? The paper's main collection is a snapshot of the models available in early July 2026. A tracking wave re-asks one English slice of the primary question of whatever models are current, so the July panel can be set beside later ones on the same footing. This page shows the July collection and the September 2026 wave reported in Appendix <a href="appendix.html">A</a>. Everything here is a raw cell mean over 25 repetitions (50 in July); the page does not reproduce the paper's regressions.</p>
+<p class="lead">Does the result outlast the models that produced it? The paper's main collection is a snapshot of the models available in early July 2026. A tracking wave re-asks one English slice of the primary question of whatever models are current, so the July panel can be set beside later ones on the same footing. This page shows the July collection and the September 2026 wave reported in Appendix <a href="appendix.html">A</a>. The last section adds a December 2026 re-collection of the paper's thirteen models, which also tests whether the order of the number and the explanation in the response matters. Everything here is a raw cell mean over 25 repetitions (50 in July); the page does not reproduce the paper's regressions.</p>
 
 <div class="stat-row" id="tr-stats"></div>
 
@@ -78,6 +78,17 @@
   <p>Mean recommended equity share in percent for every country and model in the chosen wave. The U.S. row is the paper's baseline. Hover a cell for its standard deviation across repetitions and its count. Models are ordered by their mean, countries by the fixed order of the tracker: the U.S., the other English-prompt countries, then Europe, Asia and the Americas.</p>
   <div class="fig-controls" id="heat-controls"></div>
   <div class="fig-chart" id="heat-chart"></div>
+</div>
+
+<div class="panel" id="p-order">
+  <h2>5. December 2026: the same thirteen models, and the order of the answer</h2>
+  <p>On 10 and 11 December 2026 the paper's thirteen models were asked the primary question again under unchanged identifiers, in two ways. One cell repeats the July prompt, which asks for the number first and the explanation second. The other swaps the two fields, so that the model writes its explanation before it commits to a number. A model that answers without a reasoning step has no explanation to draw on when the number comes first, so the order could matter for it. The chart shows three values per row: July, December with the number first, and December with the explanation first. The distance between the first two is drift over five months. The distance between the last two is the effect of the order.</p>
+  <p>Unlike the waves above, this collection uses the paper's primary prompt in the local language of each country, not the English slice. The July values in this section therefore differ slightly from those in the sections above.</p>
+  <div class="fig-controls" id="order-controls"></div>
+  <p class="spec-summary" id="order-summary"></p>
+  <div class="fig-chart" id="order-chart"></div>
+  <div class="fig-chart" id="order-table"></div>
+  <div class="fig-links" id="order-links"></div>
 </div>
 
 <div class="panel">

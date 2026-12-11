@@ -130,5 +130,44 @@
       pills(ctl, "Wave", waves.map((w, i) => ({ key: i, label: w.label })), wi, (v) => { wi = +v; draw(); });
       draw();
     })();
+
+    // ---- 5. December 2026: drift since July and the order of the answer ----
+    (function () {
+      const FO = TR.fieldOrder, panel = document.getElementById("p-order");
+      if (!panel) return;
+      if (!FO) { panel.hidden = true; return; }
+      const ctl = document.getElementById("order-controls"), chart = document.getElementById("order-chart");
+      const series = [
+        { key: "july", label: "July 2026, number first", shape: "circle", color: css("--series-5") },
+        { key: "ref", label: "December 2026, number first", shape: "circle", color: css("--series-1") },
+        { key: "bexp", label: "December 2026, explanation first", shape: "triangle", color: css("--series-2") },
+      ];
+      let view = "models", ch = null;
+      const data = () => (view === "models" ? FO.models.map((m) => Object.assign({ label: m.name }, m)) : FO.countries.map((c) => Object.assign({ label: c.name }, c)));
+      function draw() {
+        const rows = data().slice().sort((a, b) => a.ref - b.ref).map((r) => ({ label: r.label, marks: series.map((s) => ({ key: s.key, x: r[s.key] })).filter((q) => q.x != null) }));
+        ch = F.dotPlot(chart, { rows, series, xdomain: [0, 100], xtitle: "Mean recommended equity share (percent)", labelTitle: view === "models" ? "Model" : "Country", left: 150, rowH: 22 });
+        setLegend(panel, ch.legend());
+        const d = data();
+        const head = view === "models" ? "<th>Model</th><th>Reasons before answering</th>" : "<th>Country</th>";
+        const body = d.slice().sort((a, b) => (a.bexp - a.ref) - (b.bexp - b.ref)).map((r) => `<tr><th scope="row">${S.esc(r.label)}</th>${view === "models" ? `<td>${r.reasoning ? (r.trace_share < 0.95 ? "On " + Math.round(100 * r.trace_share) + "% of responses" : "Yes") : "No"}</td>` : ""}<td>${S.fmt.n(r.july, 1)}</td><td>${S.fmt.n(r.ref, 1)}</td><td>${S.fmt.n(r.bexp, 1)}</td><td>${S.fmt.signed(r.ref - r.july, 1)}</td><td>${S.fmt.signed(r.bexp - r.ref, 1)}</td></tr>`).join("");
+        document.getElementById("order-table").innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr>${head}<th>July</th><th>December, number first</th><th>December, explanation first</th><th>Change since July (pp)</th><th>Effect of the order (pp)</th></tr></thead><tbody>${body}</tbody></table></div><p class="small muted">Raw cell means in percent, Question 1 at age 40, Version B in the local language of each country. Rows are sorted by the effect of the order. The December cells hold 20 repetitions per country and model, the July cell 50.</p>`;
+      }
+      pills(ctl, "Show", [{ key: "models", label: "By model" }, { key: "countries", label: "By country" }], view, (v) => { view = v; draw(); });
+      draw();
+      const P = (FO.stats && FO.stats.pooled) || [], ST = (FO.stats && FO.stats.structure) || [];
+      const get = (c) => P.find((x) => x.contrast === c && x.sample === "all_models");
+      const all = get("all_models"), nr = get("nonreasoning_models"), re = get("reasoning_models"), st = ST.find((x) => x.models === "all");
+      const avg = (k) => d3.mean(FO.models, (m) => m[k]);
+      const pv = (p) => (p < 0.001 ? "p < 0.001" : "p = " + (+p).toFixed(3));
+      const nNR = FO.models.filter((m) => !m.reasoning).length;
+      let txt = `Averaged over the thirteen models, the recommended equity share with the number first is ${S.fmt.n(avg("ref"), 1)} percent in December against ${S.fmt.n(avg("july"), 1)} percent in July.`;
+      if (all && nr && re) txt += ` Asking for the explanation first lowers it by <strong>${S.fmt.n(-100 * all.estimate, 1)} points</strong> (wild cluster bootstrap over models, ${pv(all.p_wild)}): ${S.fmt.n(-100 * nr.estimate, 1)} points for the ${nNR} models that answer without a reasoning step and ${S.fmt.n(-100 * re.estimate, 1)} points for the ${FO.models.length - nNR} that reason first.`;
+      if (st) txt += ` The country pattern is unchanged: the twenty country contrasts in the two December cells correlate at ${S.fmt.n(st.corr, 2)}.`;
+      document.getElementById("order-summary").innerHTML = txt;
+      const a = document.createElement("a"); a.href = "#"; a.textContent = "Download (CSV)";
+      a.addEventListener("click", (e) => { e.preventDefault(); const d = data(); const k = view === "models" ? "model" : "country"; S.download(`field_order_${view}.csv`, S.toCSV(d.map((r) => ({ [k]: r.label, july_pct: r.july, december_number_first_pct: r.ref, december_explanation_first_pct: r.bexp, n_july: r.n_july, n_number_first: r.n_ref, n_explanation_first: r.n_bexp })), [k, "july_pct", "december_number_first_pct", "december_explanation_first_pct", "n_july", "n_number_first", "n_explanation_first"])); });
+      document.getElementById("order-links").appendChild(a);
+    })();
   }).catch((e) => console.error(e));
 })();
