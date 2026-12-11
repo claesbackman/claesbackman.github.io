@@ -1488,8 +1488,131 @@
 <td class="al-center"></td>
 </tr>
 </tbody>
-</table></div><div class="tab-notes"><span class="notes-label">Notes:</span> Question 1, age 40, one English prompt per country (Version B in the six English-prompting countries, Version B-cross in the other fifteen), temperature 0.7. The July columns are the main collection of July 2–4, 2026 restricted to this subset, and the September columns the tracking wave of September 19–20, 2026. New models are the fourteen September models absent from the main panel. Carried-over models are the seven main-panel models re-queried under the same identifier. Panel A: variance shares are sums of squares relative to the total on response-level data, as in Section <a href="results.html#sec:main" class="xref">4</a>. With 25 rather than 50 repetitions per cell, sampling noise raises the between-cell shares by a negligible amount. The SD of country means net of noise subtracts the average sampling variance of the cell means, <span class="math inline">\(\overline{s^{2}_{mc}/n_{mc}}\)</span>, from the variance of a model’s twenty-one country means. The benchmark slope regresses the twenty-one country means, pooled over the models in the column, on the standalone benchmark of Appendix <a href="appendix-benchmark.html#sec:benchmark-s" class="xref">B.1</a>. It has no model fixed effects, so it is a descriptive analog of <span class="math inline">\(\kappa\)</span> and its changes across columns are compositional. Panel B: mean recommended equity shares in percent. The change is the mean of the twenty-one within-country changes in cell means, with its standard error across countries. The SD change and the largest absolute cell change measure reallocation across countries at a given mean. Seven comparisons, uncorrected. Panel C: each model-by-wave outcome regressed on the model’s OpenRouter listing date, with carried-over models entering once per wave at the same date, standard errors clustered by model, and wild cluster bootstrap <span class="math inline">\(p\)</span>-values (Webb weights, 9<span>,</span>999 replications). Release date is close to collinear with the wave, so only the wave-fixed-effects row separates vintage from collection date. Exploratory analysis added after pre-registration (Table <a href="appendix-technical.html#tab:deviations" class="xref">A18</a>), not corrected for multiple testing.</div></div>
-<div class="paper-table" id="tab:bgrt-coef"><div class="tab-head"><span class="tab-label">Table A9</span><span class="tab-title">Stated-investor arm: cell means, pre-registered effects, and exploratory balance-sheet probes</span></div><div class="tab-scroll"><table class="est">
+</table></div><div class="tab-notes"><span class="notes-label">Notes:</span> Question 1, age 40, one English prompt per country (Version B in the six English-prompting countries, Version B-cross in the other fifteen), temperature 0.7. The July columns are the main collection of July 2–4, 2026 restricted to this subset, and the September columns the tracking wave of September 19–20, 2026. New models are the fourteen September models absent from the main panel. Carried-over models are the seven main-panel models re-queried under the same identifier. Panel A: variance shares are sums of squares relative to the total on response-level data, as in Section <a href="results.html#sec:main" class="xref">4</a>. With 25 rather than 50 repetitions per cell, sampling noise raises the between-cell shares by a negligible amount. The SD of country means net of noise subtracts the average sampling variance of the cell means, <span class="math inline">\(\overline{s^{2}_{mc}/n_{mc}}\)</span>, from the variance of a model’s twenty-one country means. The benchmark slope regresses the twenty-one country means, pooled over the models in the column, on the standalone benchmark of Appendix <a href="appendix-benchmark.html#sec:benchmark-s" class="xref">B.1</a>. It has no model fixed effects, so it is a descriptive analog of <span class="math inline">\(\kappa\)</span> and its changes across columns are compositional. Panel B: mean recommended equity shares in percent. The change is the mean of the twenty-one within-country changes in cell means, with its standard error across countries. The SD change and the largest absolute cell change measure reallocation across countries at a given mean. Seven comparisons, uncorrected. Panel C: each model-by-wave outcome regressed on the model’s OpenRouter listing date, with carried-over models entering once per wave at the same date, standard errors clustered by model, and wild cluster bootstrap <span class="math inline">\(p\)</span>-values (Webb weights, 9<span>,</span>999 replications). Release date is close to collinear with the wave, so only the wave-fixed-effects row separates vintage from collection date. Exploratory analysis added after pre-registration (Table <a href="appendix-technical.html#tab:deviations" class="xref">A19</a>), not corrected for multiple testing.</div></div>
+<div class="paper-table" id="tab:expfirst"><div class="tab-head"><span class="tab-label">Table A9</span><span class="tab-title">Asking for the explanation before the number</span></div><div class="tab-scroll"><table class="est">
+<thead><tr>
+<th class="al-left"></th>
+<th class="al-center">Number</th>
+<th class="al-center">Explanation</th>
+<th class="al-center"></th>
+<th class="al-center"></th>
+<th class="al-center"></th>
+</tr><tr>
+<th class="al-left"></th>
+<th class="al-center">first</th>
+<th class="al-center">first</th>
+<th class="al-center">Difference</th>
+<th class="al-center">95% CI</th>
+<th class="al-center"><span class="math inline">\(p\)</span></th>
+</tr></thead><tbody>
+<tr>
+<td colspan="6" style="text-align: left;"><em>Panel A. Recommended equity share (percent)</em></td>
+</tr>
+<tr>
+<td class="al-left">All thirteen models</td>
+<td class="al-center">53.4</td>
+<td class="al-center">50.6</td>
+<td class="al-center">−2.7</td>
+<td class="al-center"><span class="math inline">\([-4.4,\ -1.0]\)</span></td>
+<td class="al-center"><span class="math inline">\(&lt;\)</span>0.001</td>
+</tr>
+<tr>
+<td class="al-left">Models without a reasoning step</td>
+<td class="al-center">63.7</td>
+<td class="al-center">59.2</td>
+<td class="al-center">−4.6</td>
+<td class="al-center"><span class="math inline">\([-6.8,\ -1.2]\)</span></td>
+<td class="al-center">0.006</td>
+</tr>
+<tr>
+<td class="al-left">Reasoning models</td>
+<td class="al-center">44.5</td>
+<td class="al-center">43.3</td>
+<td class="al-center">−1.2</td>
+<td class="al-center"><span class="math inline">\([-2.8,\ -0.1]\)</span></td>
+<td class="al-center">0.028</td>
+</tr>
+<tr>
+<td class="al-left">Difference between the two groups</td>
+<td class="al-center"></td>
+<td class="al-center"></td>
+<td class="al-center">−3.4</td>
+<td class="al-center"><span class="math inline">\([-6.0,\ -0.3]\)</span></td>
+<td class="al-center">0.032</td>
+</tr>
+<tr>
+<td colspan="6" style="text-align: left;"><em>Panel B. Explanations that mention local context (percent)</em></td>
+</tr>
+<tr>
+<td class="al-left">All thirteen models</td>
+<td class="al-center">70.2</td>
+<td class="al-center">67.9</td>
+<td class="al-center">−2.4</td>
+<td class="al-center"><span class="math inline">\([-4.5,\ -0.5]\)</span></td>
+<td class="al-center">0.018</td>
+</tr>
+<tr>
+<td class="al-left">Models without a reasoning step</td>
+<td class="al-center">82.5</td>
+<td class="al-center">80.9</td>
+<td class="al-center">−1.8</td>
+<td class="al-center"><span class="math inline">\([-5.1,\ 0.7]\)</span></td>
+<td class="al-center">0.162</td>
+</tr>
+<tr>
+<td class="al-left">Reasoning models</td>
+<td class="al-center">59.6</td>
+<td class="al-center">56.7</td>
+<td class="al-center">−3.0</td>
+<td class="al-center"><span class="math inline">\([-6.2,\ 0.5]\)</span></td>
+<td class="al-center">0.069</td>
+</tr>
+<tr>
+<td class="al-left">Difference between the two groups</td>
+<td class="al-center"></td>
+<td class="al-center"></td>
+<td class="al-center">1.3</td>
+<td class="al-center"><span class="math inline">\([-2.9,\ 5.0]\)</span></td>
+<td class="al-center">0.497</td>
+</tr>
+<tr>
+<td colspan="6" style="text-align: left;"><em>Panel C. Explanations that mention inflation (percent)</em></td>
+</tr>
+<tr>
+<td class="al-left">All thirteen models</td>
+<td class="al-center">36.8</td>
+<td class="al-center">31.2</td>
+<td class="al-center">−5.8</td>
+<td class="al-center"><span class="math inline">\([-8.6,\ -3.3]\)</span></td>
+<td class="al-center"><span class="math inline">\(&lt;\)</span>0.001</td>
+</tr>
+<tr>
+<td class="al-left">Models without a reasoning step</td>
+<td class="al-center">37.0</td>
+<td class="al-center">28.7</td>
+<td class="al-center">−8.6</td>
+<td class="al-center"><span class="math inline">\([-13.8,\ -4.2]\)</span></td>
+<td class="al-center">0.013</td>
+</tr>
+<tr>
+<td class="al-left">Reasoning models</td>
+<td class="al-center">36.6</td>
+<td class="al-center">33.3</td>
+<td class="al-center">−3.4</td>
+<td class="al-center"><span class="math inline">\([-5.5,\ -1.5]\)</span></td>
+<td class="al-center">0.006</td>
+</tr>
+<tr>
+<td class="al-left">Difference between the two groups</td>
+<td class="al-center"></td>
+<td class="al-center"></td>
+<td class="al-center">−5.2</td>
+<td class="al-center"><span class="math inline">\([-10.4,\ -0.8]\)</span></td>
+<td class="al-center">0.021</td>
+</tr>
+</tbody>
+</table></div><div class="tab-notes"><span class="notes-label">Notes:</span> The table compares two cells collected in one run on December 10 and 11, 2026, both under Version B of Question 1 at age 40 in all twenty-one countries (<span class="math inline">\(N = 5{,}455\)</span> with the number first and <span class="math inline">\(5{,}427\)</span> with the explanation first). The first two columns show cell means. The difference is the coefficient on an indicator for the explanation-first cell in a regression with model and country fixed effects, in percentage points. Confidence intervals and <span class="math inline">\(p\)</span>-values use the wild cluster bootstrap over the thirteen models. A model has no reasoning step if fewer than half of its responses in the number-first cell carry a reasoning trace, which holds for six models. In Panels B and C the outcome is an indicator coded by the judge model described in Section <a href="text.html#sec:text" class="xref">5</a>.</div></div>
+<div class="paper-table" id="tab:bgrt-coef"><div class="tab-head"><span class="tab-label">Table A10</span><span class="tab-title">Stated-investor arm: cell means, pre-registered effects, and exploratory balance-sheet probes</span></div><div class="tab-scroll"><table class="est">
 <thead>
 <tr>
 <th class="al-left">Contrast</th>
@@ -1561,7 +1684,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<div class="paper-table" id="tab:bgrt-bycountry"><div class="tab-head"><span class="tab-label">Table A10</span><span class="tab-title">Stated-investor effects by country</span></div><div class="tab-scroll"><table class="est">
+<div class="paper-table" id="tab:bgrt-bycountry"><div class="tab-head"><span class="tab-label">Table A11</span><span class="tab-title">Stated-investor effects by country</span></div><div class="tab-scroll"><table class="est">
 <thead><tr>
 <th class="al-left"></th>
 <th colspan="3" style="text-align: center;">Pre-registered cells</th>
@@ -1797,8 +1920,8 @@
 <td class="al-right">0 of 20</td>
 </tr>
 </tbody>
-</table></div><div class="tab-notes"><span class="notes-label">Notes:</span> Effect of each stated-investor treatment on the recommended equity share, in percentage points, estimated separately for each country (Question 1, age 40, statements in English). Risk tolerance is the risk-tolerant minus risk-averse difference pooled over the two pension statements, and generous pension the generous minus limited difference pooled over the two risk statements, both from the four crossed cells of equation (10). Horizon is the 20-year minus 1-year difference on the two horizon cells. Pension in stocks and pension annuity are the probe cells of Section <a href="advice-rule.html#sec:stated-probes" class="xref">7.3</a> against the country’s own no-statement reference, and hedged <span class="math inline">\(-\)</span> unhedged is the difference between the two hedging cells, estimated on those cells alone. Each column comes from one regression that interacts the treatment with country indicators and absorbs model fixed effects, so each entry is the treatment effect within that country. <span class="math inline">\(^{\dagger}\)</span> marks a country whose effect differs from the U.S. effect at the 5 percent level after Holm correction within the column’s family of twenty contrasts, and <span class="math inline">\(^{*}\)</span> a difference significant at 5 percent before correction only. The summary rows give the unweighted mean and range of the twenty-one country effects, the median half-width of the per-country 95 percent confidence intervals, and the number of Holm-significant contrasts. All inference is the wild cluster bootstrap (Webb six-point weights, 9<span>,</span>999 replications, clustered by model, <span class="math inline">\(G = 13\)</span>). No joint test of equal effects across countries is reported, because the model-clustered covariance of twenty interaction coefficients has rank at most twelve with thirteen clusters. The per-country breakdown is an exploratory analysis added after pre-registration and recorded in Table <a href="appendix-technical.html#tab:deviations" class="xref">A18</a>.</div></div>
-<div class="paper-table" id="tab:age-pension"><div class="tab-head"><span class="tab-label">Table A11</span><span class="tab-title">The age gradient and its interaction with pension generosity (Question 1, Version B)</span></div><div class="tab-scroll"><table class="est">
+</table></div><div class="tab-notes"><span class="notes-label">Notes:</span> Effect of each stated-investor treatment on the recommended equity share, in percentage points, estimated separately for each country (Question 1, age 40, statements in English). Risk tolerance is the risk-tolerant minus risk-averse difference pooled over the two pension statements, and generous pension the generous minus limited difference pooled over the two risk statements, both from the four crossed cells of equation (10). Horizon is the 20-year minus 1-year difference on the two horizon cells. Pension in stocks and pension annuity are the probe cells of Section <a href="advice-rule.html#sec:stated-probes" class="xref">7.3</a> against the country’s own no-statement reference, and hedged <span class="math inline">\(-\)</span> unhedged is the difference between the two hedging cells, estimated on those cells alone. Each column comes from one regression that interacts the treatment with country indicators and absorbs model fixed effects, so each entry is the treatment effect within that country. <span class="math inline">\(^{\dagger}\)</span> marks a country whose effect differs from the U.S. effect at the 5 percent level after Holm correction within the column’s family of twenty contrasts, and <span class="math inline">\(^{*}\)</span> a difference significant at 5 percent before correction only. The summary rows give the unweighted mean and range of the twenty-one country effects, the median half-width of the per-country 95 percent confidence intervals, and the number of Holm-significant contrasts. All inference is the wild cluster bootstrap (Webb six-point weights, 9<span>,</span>999 replications, clustered by model, <span class="math inline">\(G = 13\)</span>). No joint test of equal effects across countries is reported, because the model-clustered covariance of twenty interaction coefficients has rank at most twelve with thirteen clusters. The per-country breakdown is an exploratory analysis added after pre-registration and recorded in Table <a href="appendix-technical.html#tab:deviations" class="xref">A19</a>.</div></div>
+<div class="paper-table" id="tab:age-pension"><div class="tab-head"><span class="tab-label">Table A12</span><span class="tab-title">The age gradient and its interaction with pension generosity (Question 1, Version B)</span></div><div class="tab-scroll"><table class="est">
 <thead><tr>
 <th class="al-left"></th>
 <th class="al-center">(1)</th>

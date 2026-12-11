@@ -106,41 +106,44 @@
   "tab:tracking": {
    "number": "A8"
   },
-  "tab:bgrt-coef": {
+  "tab:expfirst": {
    "number": "A9"
   },
-  "tab:bgrt-bycountry": {
+  "tab:bgrt-coef": {
    "number": "A10"
   },
-  "tab:age-pension": {
+  "tab:bgrt-bycountry": {
    "number": "A11"
   },
-  "tab:benchmark-gaps": {
+  "tab:age-pension": {
    "number": "A12"
   },
-  "tab:benchmark-params": {
+  "tab:benchmark-gaps": {
    "number": "A13"
   },
-  "tab:country-context": {
+  "tab:benchmark-params": {
    "number": "A14"
   },
-  "tab:query-accounting": {
+  "tab:country-context": {
    "number": "A15"
   },
-  "tab:model-versions": {
+  "tab:query-accounting": {
    "number": "A16"
   },
-  "tab:hypotheses": {
+  "tab:model-versions": {
    "number": "A17"
+  },
+  "tab:hypotheses": {
+   "number": "A18"
   },
   "tab:hypotheses-cont": {
-   "number": "A17"
+   "number": "A18"
   },
   "tab:deviations": {
-   "number": "A18"
+   "number": "A19"
   },
   "tab:deviations-cont": {
-   "number": "A18"
+   "number": "A19"
   }
  },
  "equations": {
@@ -172,19 +175,18 @@
   "sec:main": "results",
   "fn5": "results",
   "fig:eq1-coefplot": "results",
-  "fn6": "results",
   "sec:main-decomposition": "results",
   "fig:decomp": "results",
   "sec:main-gps": "results",
   "fig:gps-panels": "results",
   "fig:advice-benchmark": "results",
-  "fn7": "results",
+  "fn6": "results",
   "sec:robustness": "results",
   "sec:text": "text",
   "fig:local-context": "text",
   "sec:main-q2q4": "other-questions",
   "fig:three-questions": "other-questions",
-  "fn8": "other-questions",
+  "fn7": "other-questions",
   "fig:nonum": "other-questions",
   "sec:stated": "advice-rule",
   "risk-tolerance-horizon-and-pension-generosity": "advice-rule",
@@ -206,6 +208,7 @@
   "tab:robust-cells": "appendix",
   "tab:ppp-contrasts": "appendix",
   "tab:tracking": "appendix",
+  "tab:expfirst": "appendix",
   "tab:bgrt-coef": "appendix",
   "tab:bgrt-bycountry": "appendix",
   "tab:age-pension": "appendix",
@@ -221,15 +224,16 @@
   "tab:benchmark-gaps": "appendix-benchmark",
   "tab:benchmark-params": "appendix-benchmark",
   "app:robustness": "appendix-robustness",
-  "fn9": "appendix-robustness",
+  "fn8": "appendix-robustness",
   "temperature-check.": "appendix-robustness",
   "numeral-magnitude.": "appendix-robustness",
   "purchasing-power-adjustment.": "appendix-robustness",
   "leave-one-model-out-and-vendor-fixed-effects.": "appendix-robustness",
   "model-drift-over-time.": "appendix-robustness",
-  "fn10": "appendix-robustness",
+  "fn9": "appendix-robustness",
   "caller-location-and-routing.": "appendix-robustness",
   "translating-the-instructions-block.": "appendix-robustness",
+  "asking-for-the-explanation-first.": "appendix-robustness",
   "allowing-the-models-to-ask-questions.": "appendix-robustness",
   "app:technical": "appendix-technical",
   "app:prompts": "appendix-technical",
@@ -258,6 +262,7 @@
   "tab:deviations-cont": "appendix-technical",
   "ref-becker2010outstanding": "references",
   "ref-bodie1992labor": "references",
+  "ref-bucher2025gender": "references",
   "ref-bulte2026": "references",
   "ref-campbell2002strategic": "references",
   "ref-canner1997": "references",
