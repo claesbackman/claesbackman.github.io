@@ -76,6 +76,13 @@
     "Figures/fig_D4_by_age.png"
    ],
    "where": "app"
+  },
+  "fig:model-rules": {
+   "number": "A2",
+   "images": [
+    "Figures/fig_model_rules.pdf"
+   ],
+   "where": "app"
   }
  },
  "tables": {
@@ -195,6 +202,7 @@
   "fig:age-rule": "advice-rule",
   "sec:stated-probes": "advice-rule",
   "fig:upgrade-asymmetry": "advice-rule",
+  "sec:stated-models": "advice-rule",
   "sec:scorecard": "advice-rule",
   "tab:scorecard": "advice-rule",
   "sec:conclusion": "conclusion",
@@ -214,6 +222,7 @@
   "tab:age-pension": "appendix",
   "app:figures": "appendix",
   "fig:age-glidepath": "appendix",
+  "fig:model-rules": "appendix",
   "app:benchmark": "appendix-benchmark",
   "sec:benchmark-s": "appendix-benchmark",
   "sec:benchmark-i": "appendix-benchmark",
@@ -285,7 +294,6 @@
   "ref-foltyn2026gender": "references",
   "ref-fuster2022predictably": "references",
   "ref-galvez2026richer": "references",
-  "ref-gorodnichenko2026would": "references",
   "ref-kassner2021mlama": "references",
   "ref-kharchenko2024": "references",
   "ref-klapper2015finlit": "references",
