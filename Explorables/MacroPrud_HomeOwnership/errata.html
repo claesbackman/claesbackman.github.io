@@ -49,16 +49,15 @@
 <h2>Notes on the digital edition</h2>
 <p>The text, tables and figure captions are generated from the LaTeX source of the working paper. Tables show the paper's numbers. Figures are drawn from the estimates that the robustness scripts re-ran on the current data, so that every figure can be rescaled, switched to a table and traced to its specification in the explorer. Where the website version of a figure differs from the paper's, the figure notes say so. Known differences:</p>
 <ul>
-<li>Appendix Table B17 (depth of the mortgage market): the explorer's estimates for the deep and shallow splits without controls differ from the printed table by up to 0.02 percentage points, while the rows with controls match exactly. The source of the difference has not been traced; the signs and significance levels are unchanged.</li>
 <li>Two-way clustered standard errors are reported in the explorer but not in the paper; with fifteen year clusters the estimated variance is sometimes not positive, in which case the explorer shows "n/a".</li>
 </ul>
 
 <h2>Software</h2>
-<p>Estimates: Stata 18.5 with reghdfe, boottest, xtscc, csdid and drdid. Site: pandoc 3.8, Python 3, D3 7.9, KaTeX 0.16. The robustness grid on this site was estimated on 23 October 2026.</p>
+<p>Estimates: Stata 18.5 with reghdfe, boottest, xtscc, csdid and drdid. Site: pandoc 3.8, Python 3, D3 7.9, KaTeX 0.16. The robustness grid on this site was estimated on 21 December 2026.</p>
 
 <h2>Revision history</h2>
 <ul>
-<li>December 2026: robustness checks, lending standard restrictions and the broader borrower-based measures moved to Online Appendix D. Controls use Eurostat series, with BIS data only where Eurostat has gaps. The rental-market section was removed from the main text.</li>
+<li>December 2026: robustness checks, lending standard restrictions and the broader borrower-based measures moved to Online Appendix D. Controls use Eurostat series, with BIS data only where Eurostat has gaps. The rental-market section was removed from the main text. The lagged macro controls are now available in each country's first survey year, which adds 15 country-years to every specification with controls. In the split by household debt, a country-year exactly at the median is now classified as above it, which moves one tightening (Austria, 2008) to the deep-market group.</li>
 <li>October 2026: digital edition published with the robustness explorer.</li>
 <li>September 2026: revised working paper. Cumulative local projections throughout, full-coverage Eurostat control set, young-household and rental margins, Callaway–Sant'Anna event studies, equivalence tests at several margins, alternative inference.</li>
 <li>2025: first working paper version.</li>
