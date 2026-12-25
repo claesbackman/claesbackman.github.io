@@ -2,7 +2,7 @@
 """Maintenance checks for claesbackman.com.
 
 Usage (from the repository root):
-  python3 maintenance/maintain.py sitemap            # rewrite sitemap.xml
+  python3 maintenance/maintain.py sitemap            # rewrite sitemap.xml, add missing canonical tags
   python3 maintenance/maintain.py links              # check links between pages in this repo
   python3 maintenance/maintain.py links --external   # ... and links to other sites
   python3 maintenance/maintain.py inventory          # review dates and pages missing from the inventory
@@ -24,6 +24,7 @@ import fnmatch
 import html.parser
 import os
 import posixpath
+import re
 import subprocess
 import sys
 import urllib.error
@@ -174,8 +175,46 @@ def build_sitemap(inv: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+CANONICAL_RE = re.compile(r"""<link\b[^>]*\brel\s*=\s*["']?canonical\b""", re.I)
+HEAD_RE = re.compile(r"<head(\s[^>]*)?>", re.I)
+TITLE_END_RE = re.compile(r"</title\s*>", re.I)  # for pages that leave out <head>
+
+
+def add_canonicals(inv: dict) -> list[str]:
+    """Give every sitemap page a canonical tag pointing to its sitemap URL.
+
+    Without one, Google picks the main version itself among /dir/ and
+    /dir/index.html, page and page.html, or URLs with ?query strings, and
+    reports the rest as "Duplicate without user-selected canonical". Pages
+    that already have a canonical tag are left alone.
+    """
+    base = inv["site"]["url"]
+    changed = []
+    for rel in sitemap_pages(inv):
+        path = os.path.join(ROOT, rel)
+        with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
+            text = f.read()
+        if CANONICAL_RE.search(text):
+            continue
+        m = HEAD_RE.search(text) or TITLE_END_RE.search(text)
+        if not m:
+            continue
+        nl = "\r\n" if "\r\n" in text[:2000] else "\n"
+        tag = f'{nl}<link rel="canonical" href="{page_url(base, rel)}">'
+        text = text[: m.end()] + tag + text[m.end():]
+        with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+            f.write(text)
+        changed.append(rel)
+    return changed
+
+
 def cmd_sitemap(_args) -> int:
     inv = load_inventory()
+    added = add_canonicals(inv)
+    if added:
+        print(f"Added a canonical tag to {n(len(added), 'page')}:")
+        for rel in added:
+            print(f"  {rel}")
     xml = build_sitemap(inv)
     path = os.path.join(ROOT, "sitemap.xml")
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""

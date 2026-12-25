@@ -7,6 +7,7 @@ This folder keeps track of everything on claesbackman.com and checks it automati
 **On every push to `main`** (`.github/workflows/maintenance.yml`):
 
 - `sitemap.xml` is regenerated from the pages in the repo and committed by a bot. Redirects, `noindex` pages and HTML fragments are left out. Do not edit `sitemap.xml` by hand.
+- Every page in the sitemap gets a `<link rel="canonical">` tag pointing to its sitemap URL, if it does not have one, and the bot commits that too. This tells Google that `/dir/`, `/dir/index.html` and `/dir/index.html?ref=...` are one page. Pull after pushing a rebuilt paper site or deck, since the rebuild drops the tag and the bot puts it back.
 - Every link between pages on the site is checked. If one is broken, the run fails and GitHub emails you.
 
 **Every Monday morning**, a full check runs and its result appears as one GitHub issue labelled `maintenance`:

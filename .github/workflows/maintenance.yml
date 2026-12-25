@@ -1,6 +1,7 @@
 name: Site maintenance
 
-# On every push to main: regenerate sitemap.xml and check links between pages.
+# On every push to main: regenerate sitemap.xml, add canonical tags to pages
+# that lack one, and check links between pages.
 # Every Monday: full check (including links to other sites and review dates),
 # posted as a single GitHub issue labelled "maintenance". The issue is updated
 # each week and closed automatically when there is nothing left to do.
@@ -33,14 +34,14 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
 
-      - name: Regenerate sitemap.xml
+      - name: Regenerate sitemap.xml and add missing canonical tags
         run: |
           python3 maintenance/maintain.py sitemap
-          if ! git diff --quiet sitemap.xml; then
+          if ! git diff --quiet -- sitemap.xml '*.html'; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add sitemap.xml
-            git commit -m "Update sitemap.xml"
+            git add -u -- sitemap.xml '*.html'
+            git commit -m "Update sitemap.xml and canonical tags"
             git push
           fi
 
