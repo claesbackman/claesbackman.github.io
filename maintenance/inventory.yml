@@ -81,8 +81,8 @@ items:
     review_every: 6
     last_reviewed: 2026-11-08
   - id: redirects
-    title: Redirect pages (financial-literacy, old Claude Code guide URL)
-    path: [financial-literacy.html, claude-code-vscode-economists.html]
+    title: Redirect pages (financial-literacy, old Claude Code guide URL, old portfolio_decomp and HousingReturns slide URLs)
+    path: [financial-literacy.html, claude-code-vscode-economists.html, portfolio_decomp.html, Explorables/FinancialAdvice_AI/portfolio_decomp/index.html, Slides_HousingReturns/index.html]
     type: redirect
     status: archived
     last_reviewed: 2026-09-29
